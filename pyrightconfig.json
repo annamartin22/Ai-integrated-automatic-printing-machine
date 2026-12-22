@@ -1,0 +1,22 @@
+{
+  "venvPath": ".",
+  "venv": "venv",
+  "include": [
+    "models",
+    "routes",
+    "services",
+    "scripts",
+    "tests",
+    "app.py",
+    "config.py",
+    "manage.py"
+  ],
+  "exclude": [
+    "venv"
+  ],
+  "reportCallIssue": "none",
+  "reportArgumentType": "none",
+  "reportOptionalMemberAccess": "none",
+  "reportIndexIssue": "none",
+  "reportAttributeAccessIssue": "none"
+}

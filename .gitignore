@@ -1,0 +1,25 @@
+# Python bytecode and virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Environment and sensitive keys
+.env
+*.env.local
+
+# SQLite local databases and caches
+*.db
+*.sqlite3
+.pytest_cache/
+
+# Uploaded documents and temporary previews
+uploads/*
+!uploads/.gitkeep
+tests/sample_docs/previews/*
+
+# OS generated files
+.DS_Store
+Thumbs.db

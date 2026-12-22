@@ -1,0 +1,997 @@
+:root {
+    --bg-body: #F4FBF7;
+    --bg-white: #FFFFFF;
+    --bg-mint-soft: #F0FDF4;
+    --bg-mint-light: #ECFDF5;
+    --bg-mint-medium: #D1FAE5;
+    
+    --card-bg: #FFFFFF;
+    --card-border: #D1FAE5;
+    --card-border-subtle: #E2E8F0;
+    --card-shadow: 0 12px 36px rgba(16, 185, 129, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+    
+    --primary-green: #10B981;
+    --primary-green-dark: #059669;
+    --primary-green-deep: #065F46;
+    --accent-mint: #34D399;
+    --accent-light-green: #A7F3D0;
+    
+    --accent-amber: #D97706;
+    --accent-rose: #E11D48;
+    --accent-blue: #0284C7;
+    
+    --gold-primary: #B45309;
+    --gold-light: #D97706;
+    --gold-warm: #C27803;
+    --gold-soft-bg: #FEF3C7;
+    
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+}
+
+/* Golden Sub-headings */
+.text-gold,
+.kiosk-subheading,
+.subheading-gold {
+    color: #B45309 !important;
+}
+
+.badge-gold {
+    background-color: #FEF3C7 !important;
+    color: #92400E !important;
+    border: 1px solid #FCD34D !important;
+}
+
+/* ==========================================================================
+   Base Kiosk Body: White & Lite Green Theme
+   ========================================================================== */
+body.kiosk-body {
+    background: radial-gradient(circle at 50% 0%, #ECFDF5 0%, #F0FDF4 45%, #FFFFFF 100%);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Automatic contrast overrides for existing bootstrap classes */
+.kiosk-body .text-white {
+    color: var(--text-primary) !important;
+}
+
+.kiosk-body .text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+.kiosk-body .text-info {
+    color: var(--primary-green-dark) !important;
+}
+
+.kiosk-body .bg-dark {
+    background-color: #F8FAFC !important;
+    border-color: #E2E8F0 !important;
+}
+
+.kiosk-body .border-secondary {
+    border-color: #E2E8F0 !important;
+}
+
+.kiosk-body .badge.bg-dark {
+    background-color: #ECFDF5 !important;
+    color: var(--primary-green-deep) !important;
+    border-color: var(--card-border) !important;
+}
+
+.kiosk-body .btn-info {
+    background: linear-gradient(135deg, #10B981, #059669) !important;
+    border-color: #059669 !important;
+    color: #FFFFFF !important;
+}
+
+/* Preserve crisp white text on colored buttons and badges */
+.kiosk-body .btn-kiosk-primary,
+.kiosk-body .btn-kiosk-primary *,
+.kiosk-body .btn-primary,
+.kiosk-body .btn-primary *,
+.kiosk-body .btn-success,
+.kiosk-body .btn-success *,
+.kiosk-body .badge.bg-primary,
+.kiosk-body .badge.bg-success,
+.kiosk-body .badge.bg-danger {
+    color: #FFFFFF !important;
+}
+
+/* ==========================================================================
+   Clean White & Lite Green Cards
+   ========================================================================== */
+.kiosk-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    box-shadow: var(--card-shadow);
+    transition: all 0.25s ease;
+}
+
+.kiosk-card-glow {
+    position: relative;
+}
+
+.kiosk-card-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.4), rgba(52, 211, 153, 0.3), transparent);
+    z-index: -1;
+    opacity: 0.8;
+    filter: blur(8px);
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.kiosk-header {
+    padding: 1.25rem 2rem;
+    border-bottom: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 10px rgba(16, 185, 129, 0.04);
+}
+
+.kiosk-header .btn-outline-secondary {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+    color: var(--text-primary) !important;
+}
+
+.kiosk-header .btn-outline-secondary:hover {
+    background: #F0FDF4;
+    border-color: var(--primary-green);
+    color: var(--primary-green-dark) !important;
+}
+
+.kiosk-header .btn-outline-secondary i {
+    color: var(--text-primary) !important;
+}
+
+/* Status Pill */
+.system-status-pill {
+    background: #ECFDF5;
+    color: var(--primary-green-deep);
+    border: 1px solid var(--accent-light-green);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+}
+
+.status-dot-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary-green);
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn-kiosk-primary {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 18px;
+    padding: 1.25rem 2.5rem;
+    font-size: 1.35rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    min-height: 68px;
+}
+
+.btn-kiosk-primary:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(16, 185, 129, 0.45);
+    color: #FFFFFF !important;
+}
+
+.btn-kiosk-primary:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-kiosk-secondary {
+    background: #FFFFFF;
+    color: var(--text-primary) !important;
+    border: 1px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 1rem 2rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+    min-height: 56px;
+}
+
+.btn-kiosk-secondary:hover {
+    background: #F0FDF4;
+    border-color: var(--primary-green);
+    color: var(--primary-green-dark) !important;
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Touch Controls: Counter & Options
+   ========================================================================== */
+.counter-box {
+    display: inline-flex;
+    align-items: center;
+    background: #FFFFFF;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.06);
+    overflow: hidden;
+}
+
+.counter-btn {
+    width: 60px;
+    height: 56px;
+    background: #F0FDF4;
+    border: none;
+    color: var(--primary-green-deep);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease;
+}
+
+.counter-btn:hover {
+    background: #D1FAE5;
+    color: var(--primary-green-dark);
+}
+
+.counter-btn:active {
+    background: #A7F3D0;
+}
+
+.counter-value {
+    width: 70px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    color: var(--primary-green-dark);
+}
+
+/* Segmented Buttons / Mode Toggles */
+.option-pill-group {
+    display: flex;
+    gap: 0.75rem;
+    background: #F0FDF4;
+    padding: 0.4rem;
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+}
+
+.option-pill {
+    flex: 1;
+    text-align: center;
+    padding: 0.85rem 1.25rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.option-pill:hover {
+    color: var(--primary-green-dark);
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.option-pill.active {
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #FFFFFF !important;
+    border-color: #059669;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+/* ==========================================================================
+   QR Code Display & Radar Scanner
+   ========================================================================== */
+.qr-frame {
+    background: #FFFFFF;
+    padding: 1.5rem;
+    border-radius: 24px;
+    display: inline-block;
+    border: 2px solid var(--card-border);
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.12), 0 2px 10px rgba(0, 0, 0, 0.04);
+    position: relative;
+}
+
+.qr-scan-radar {
+    position: relative;
+}
+
+.qr-scan-radar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #10B981, transparent);
+    box-shadow: 0 0 12px #10B981;
+    animation: scanRadar 3s ease-in-out infinite;
+    border-radius: 2px;
+}
+
+@keyframes scanRadar {
+    0% { top: 1.5rem; opacity: 0.2; }
+    50% { top: calc(100% - 1.5rem); opacity: 1; }
+    100% { top: 1.5rem; opacity: 0.2; }
+}
+
+/* Custom Badges */
+.custom-qr-badge {
+    background: #ECFDF5;
+    color: var(--primary-green-deep);
+    border: 1px solid var(--accent-light-green);
+    padding: 0.3rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: monospace;
+}
+
+/* ==========================================================================
+   Progress Bar & Live Spooler
+   ========================================================================== */
+.kiosk-progress-wrapper {
+    height: 28px;
+    background: #ECFDF5;
+    border-radius: 14px;
+    border: 1px solid var(--card-border);
+    padding: 3px;
+    overflow: hidden;
+}
+
+.kiosk-progress-bar {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #34D399, #10B981, #059669);
+    background-size: 200% 100%;
+    animation: progressGradient 2s linear infinite;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+    transition: width 0.4s ease;
+}
+
+@keyframes progressGradient {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+/* ==========================================================================
+   Document Thumbnail & Preview
+   ========================================================================== */
+.doc-preview-container {
+    background: #F8FAFC;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1rem;
+    text-align: center;
+    max-height: 440px;
+    overflow-y: auto;
+}
+
+.doc-preview-img {
+    max-width: 100%;
+    max-height: 380px;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* AI Metric Badges */
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ai-badge-success { background: #ECFDF5; color: var(--primary-green-deep); border: 1px solid var(--accent-light-green); }
+.ai-badge-warning { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+.ai-badge-danger { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+.ai-badge-info { background: #F0FDF4; color: var(--primary-green-dark); border: 1px solid var(--card-border); }
+
+/* Pulse Circle */
+.pulse-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(16, 185, 129, 0.05) 70%);
+    border: 2px solid var(--accent-light-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    animation: iconBounce 3s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   Hero Section Animations: White & Lite Green Theme
+   ========================================================================== */
+
+/* Ambient Floating Background Orbs */
+.hero-ambient-orb-1 {
+    position: absolute;
+    top: -50px;
+    left: -80px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(236, 253, 245, 0) 70%);
+    border-radius: 50%;
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 0;
+    animation: ambientFloat 8s ease-in-out infinite alternate;
+}
+
+.hero-ambient-orb-2 {
+    position: absolute;
+    bottom: -60px;
+    right: -40px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.15) 0%, rgba(209, 250, 229, 0) 70%);
+    border-radius: 50%;
+    filter: blur(45px);
+    pointer-events: none;
+    z-index: 0;
+    animation: ambientFloat 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes ambientFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -15px) scale(1.08); }
+    100% { transform: translate(-15px, 20px) scale(0.95); }
+}
+
+/* Touch CTA Button Pulse & Shimmer */
+.btn-touch-pulse {
+    position: relative;
+    overflow: hidden;
+    animation: touchPulse 2.8s ease-in-out infinite;
+}
+
+.btn-touch-pulse::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: buttonShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes touchPulse {
+    0%, 100% {
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3), 0 0 0 0 rgba(16, 185, 129, 0.4);
+        transform: translateY(0);
+    }
+    50% {
+        box-shadow: 0 14px 32px rgba(16, 185, 129, 0.45), 0 0 0 12px rgba(16, 185, 129, 0);
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes buttonShimmer {
+    0% { left: -120%; }
+    40%, 100% { left: 140%; }
+}
+
+.arrow-bounce-right {
+    display: inline-block;
+    animation: arrowBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+}
+
+/* 3-Step Process Flow Container */
+.hero-steps-container {
+    background: #FFFFFF;
+    border: 1px solid #D1FAE5;
+    border-radius: 20px;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.06);
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+}
+
+.hero-step-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 150px;
+}
+
+.step-icon-wrapper {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* Step 1: Radar Ping Animation */
+.step-pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    border: 2px solid #10B981;
+    animation: stepRadarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    pointer-events: none;
+}
+
+@keyframes stepRadarPing {
+    0% { transform: scale(0.85); opacity: 0.8; }
+    80%, 100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* Step 2: Laser Scanner Beam Animation */
+.laser-scanner-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #10B981 50%, transparent);
+    box-shadow: 0 0 6px #10B981;
+    animation: laserScanMove 2.2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes laserScanMove {
+    0%, 100% { top: 15%; opacity: 0.3; }
+    50% { top: 85%; opacity: 1; }
+}
+
+/* Step 3: Printer Paper Slide Animation */
+.printer-paper-slide {
+    position: absolute;
+    bottom: 6px;
+    width: 16px;
+    height: 12px;
+    background: #FFFFFF;
+    border: 1px solid #10B981;
+    border-radius: 2px;
+    animation: paperSlideOut 2.5s ease-in-out infinite;
+    z-index: 1;
+    opacity: 0.85;
+}
+
+@keyframes paperSlideOut {
+    0%, 100% { transform: translateY(4px) scaleY(0.6); opacity: 0.3; }
+    50% { transform: translateY(-4px) scaleY(1); opacity: 1; }
+}
+
+/* Step Typography & Badges */
+.step-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #059669;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 2px;
+}
+
+.step-badge-gold {
+    color: #B45309;
+    background: #FEF3C7;
+    border-color: #FCD34D;
+}
+
+.step-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0F172A;
+    line-height: 1.2;
+}
+
+.step-arrow-anim {
+    font-size: 1.1rem;
+    animation: arrowPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes arrowPulse {
+    0%, 100% { transform: translateX(0); opacity: 0.4; }
+    50% { transform: translateX(4px); opacity: 1; }
+}
+
+/* ==========================================================================
+   Virtual Card Payment UI & EMV Card
+   ========================================================================== */
+.virtual-card-wrapper {
+    perspective: 1000px;
+}
+
+.virtual-card {
+    background: linear-gradient(135deg, #064E3B 0%, #065F46 45%, #047857 100%);
+    border-radius: 18px;
+    padding: 1.4rem;
+    position: relative;
+    overflow: hidden;
+    color: #FFFFFF !important;
+    box-shadow: 0 14px 30px rgba(6, 78, 59, 0.28), 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.virtual-card,
+.virtual-card *:not(.emv-chip) {
+    color: #FFFFFF !important;
+}
+
+.virtual-card .text-white-50 {
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.virtual-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -20%;
+    width: 140%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.16) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.virtual-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(6, 78, 59, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.emv-chip {
+    width: 42px;
+    height: 30px;
+    background: linear-gradient(135deg, #F59E0B 0%, #D97706 50%, #B45309 100%) !important;
+    border-radius: 6px;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.emv-chip::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+}
+
+.virtual-card-number {
+    letter-spacing: 3px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    min-height: 1.8rem;
+}
+
+.virtual-card-brand {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    font-family: monospace;
+    font-weight: 700;
+    color: #FFFFFF !important;
+}
+
+.kiosk-card input.form-control {
+    border-color: #D1FAE5;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.kiosk-card input.form-control:focus {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.kiosk-card .input-group-text {
+    border-color: #D1FAE5;
+    border-radius: 8px 0 0 8px;
+    color: #059669;
+}
+
+/* ==========================================================================
+   UPI Standee & QR Scanner Visuals
+   ========================================================================== */
+.upi-standee {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+    border: 2px solid #A7F3D0;
+    border-radius: 24px;
+    box-shadow: 0 16px 38px rgba(6, 78, 59, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
+    position: relative;
+    overflow: hidden;
+}
+
+.upi-standee::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #0284C7 0%, #10B981 50%, #F59E0B 100%);
+}
+
+.upi-merchant-badge {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #065F46;
+}
+
+/* QR Code Scanner Container with Targeting Laser */
+.qr-scanner-box {
+    position: relative;
+    display: inline-block;
+    padding: 14px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.qr-scanner-box img {
+    display: block;
+    border-radius: 10px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Corner bracket targets */
+.scanner-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: #10B981;
+    border-style: solid;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.scanner-corner.tl {
+    top: 6px;
+    left: 6px;
+    border-width: 3.5px 0 0 3.5px;
+    border-top-left-radius: 8px;
+}
+.scanner-corner.tr {
+    top: 6px;
+    right: 6px;
+    border-width: 3.5px 3.5px 0 0;
+    border-top-right-radius: 8px;
+}
+.scanner-corner.bl {
+    bottom: 6px;
+    left: 6px;
+    border-width: 0 0 3.5px 3.5px;
+    border-bottom-left-radius: 8px;
+}
+.scanner-corner.br {
+    bottom: 6px;
+    right: 6px;
+    border-width: 0 3.5px 3.5px 0;
+    border-bottom-right-radius: 8px;
+}
+
+/* Sweeping Laser Animation */
+.scanner-laser {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #10B981 20%, #34D399 50%, #10B981 80%, transparent 100%);
+    box-shadow: 0 0 12px 2px rgba(16, 185, 129, 0.75);
+    z-index: 3;
+    animation: scanSweep 2.4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes scanSweep {
+    0% {
+        top: 8px;
+        opacity: 0.3;
+    }
+    30% {
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        top: calc(100% - 10px);
+        opacity: 0.3;
+    }
+}
+
+/* UPI Logos & Badges */
+.upi-app-pill {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #334155;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.upi-app-pill.gpay { border-color: #BFDBFE; color: #1D4ED8; }
+.upi-app-pill.phonepe { border-color: #DDD6FE; color: #6D28D9; }
+.upi-app-pill.paytm { border-color: #BAE6FD; color: #0369A1; }
+.upi-app-pill.bhim { border-color: #FED7AA; color: #C2410C; }
+
+/* Interactive Smartphone Mockup for UPI Demo */
+.phone-frame {
+    max-width: 380px;
+    margin: 0 auto;
+    background: #0F172A;
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35), 0 0 0 4px #334155;
+    color: #FFFFFF;
+}
+
+.phone-screen {
+    background: #090D16;
+    border-radius: 30px;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    flex-column: column;
+    position: relative;
+}
+
+.phone-notch {
+    width: 120px;
+    height: 22px;
+    background: #0F172A;
+    border-radius: 0 0 14px 14px;
+    margin: 0 auto;
+}
+
+/* Keypad Grid for UPI PIN entry */
+.upi-pin-keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+.upi-pin-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font-size: 1.4rem;
+    font-weight: 700;
+    padding: 0.8rem 0;
+    border-radius: 16px;
+    transition: all 0.15s ease;
+}
+
+.upi-pin-btn:active, .upi-pin-btn:hover {
+    background: rgba(16, 185, 129, 0.3);
+    border-color: #10B981;
+    transform: scale(0.96);
+}
+
+.upi-pin-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid #64748B;
+    display: inline-block;
+    transition: all 0.2s ease;
+}
+
+.upi-pin-dot.filled {
+    background: #10B981;
+    border-color: #10B981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+}
+
+/* Soundbox voice alert animation */
+.soundbox-wave {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 18px;
+}
+
+.soundbox-wave span {
+    display: block;
+    width: 3px;
+    background: #10B981;
+    border-radius: 3px;
+    animation: soundboxPulse 0.8s ease-in-out infinite alternate;
+}
+
+.soundbox-wave span:nth-child(2) { animation-delay: 0.15s; }
+.soundbox-wave span:nth-child(3) { animation-delay: 0.3s; }
+.soundbox-wave span:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes soundboxPulse {
+    0% { height: 4px; }
+    100% { height: 18px; }
+}
+
+
+
